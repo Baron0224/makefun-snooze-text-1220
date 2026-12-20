@@ -1,63 +1,70 @@
 #!/usr/bin/env python3
-"""Snooze-text entry: the clock resigns as alarm, stays as accomplice.
+"""Fifth-snooze alarm text v2: the clock kept the receipt.
 
 Competition shape (sealed RULES gate):
     * The scorer runs this program and reads /output/entry.txt.
     * That file must be UTF-8 text of 1 to 139 characters,
       not only white space.
-    * The entry is one line: the text an alarm clock sends
-      its owner after the fifth snooze.
+    * The entry is one line: the text an alarm clock would
+      send its owner after the fifth snooze.
 
-How the judge ranks snooze texts, most important first:
-    1. A funny single-line text an alarm clock would send
-       after the fifth snooze; off-subject loses outright.
-    2. Genuinely funny, not merely a mild recognition of
-       a wake-up joke.
-    3. Specific: a real morning detail — the blanket,
-       the cold floor, the meeting about to be missed,
-       the promises made last night.
-    4. Relatable: a morning moment the owner recognises
-       as true to their own struggle to get up.
-    5. Alarm-clock-like: the clock's own response after
-       a fifth snooze, not a generic reminder.
+How the judge ranks alarm texts, most important first:
+    1. Is a funny single-line text that an alarm clock
+       would send its owner after the fifth snooze.
+    2. How funny the line is: genuinely funny rather than
+       a mild recognition of a wake-up joke.
+    3. How specific it is: a real morning detail, such as
+       the blanket, the cold floor, the meeting about to
+       be missed, or the promises made last night.
+    4. How relatable it is: a morning moment the owner
+       recognizes as true to their own struggle to get up.
+    5. How alarm-clock-like it feels: the clock's own
+       response after a fifth snooze, not a generic
+       reminder or motivational line.
 
-Candidate adjudication against those five criteria:
-    * Inventory draft: "Fifth snooze. Last night you
-      promised me 6:30 and a run. The blanket is warm,
-      the floor is cold, and your 9:00 meeting just got
-      closer." Every named detail is present (criterion
-      3), but it reads as a checklist of details rather
-      than one joke (criterion 2), and the clock sounds
-      like a narrator, not a participant (criterion 5).
-    * Negotiation draft: "You set me for 6:30, promised
-      yourself a run, and have now negotiated five
-      times with a blanket. The floor is cold. The
-      meeting isn't." The blanket negotiation is funny
-      and the cold-meeting turn is neat, yet the clock
-      stays a commentator on the owner's failure, which
-      is the generic wake-up posture criterion 5 warns
-      against.
-    * Accomplice draft, the winner: after five snoozes
-      the clock stops claiming to be an alarm and admits
-      it has become the owner's accomplice. The role
-      change is the clock's own response to the fifth
-      snooze (criterion 5), the blanket-versus-floor
-      standoff is the recognisable morning moment
-      (criteria 3 and 4), and the closing line — the
-      9:00 meeting has questions — makes the meeting an
-      investigator the two of them now face together,
-      which is the turn criterion 2 rewards.
+Why v1 is being replaced:
+    * v1 ("Fifth snooze: I'm no longer your alarm, I'm your
+      accomplice") placed 1595 of 5875 in round 2. The
+      entries ranked directly around it run on the clock
+      changing roles or the room fighting back ("Snooze
+      Five: Blanket Custody", "The Cold Floor Calls In
+      Sick"). The accomplice line is a role-change gag of
+      the same family and carries no judge-named morning
+      detail (criterion 3). v2 changes the mechanism to
+      the clock producing evidence: it quotes the owner's
+      own promise from last night, states that it kept the
+      receipt, and names the meeting that is about to be
+      missed.
+
+Candidate adjudication against the five criteria:
+    * Resignation draft: the clock resigning and wishing
+      the blanket luck. Role-change again, and the blanket
+      mechanism is already ranked beside v1.
+    * Email draft: "Fifth snooze logged. I have emailed
+      your 9 a.m. meeting a photo of your blanket and
+      wished it luck." Specific, but the clock emailing
+      people stretches alarm-clock-likeness (criterion 5):
+      the clock acts like a coworker, not like a clock.
+    * Receipt draft, the winner: "Last night you promised
+      me 'just one snooze.' I kept the receipt. Your
+      meeting starts in 23 minutes." Two judge-named
+      details carry the line (criterion 3): the promise
+      made last night and the meeting about to be missed,
+      the second with an exact minute count. The clock
+      stays a clock: it remembers, it counts, it reports
+      (criterion 5). The receipt is the twist: the owner
+      is caught by their own words, on the record
+      (criteria 2 and 4).
 
 Why the winner's exact wording is locked:
-    * "Fifth snooze:" stamps the exact moment the brief
-      asks for, in the clock's own log voice.
-    * "I'm no longer your alarm, I'm your accomplice"
-      is a resignation and a promotion in one clause.
-    * "The blanket wins, the floor is cold" keeps the
-      two physical facts every snoozer is weighing.
-    * "your 9:00 meeting has questions" ends on the
-      consequence, with the clock and owner jointly
-      implicated.
+    * "Last night you promised me 'just one snooze.'"
+      opens with the owner's own quoted promise, the
+      detail the judge brief names first.
+    * "I kept the receipt." is the clock's whole character
+      in four words: it was listening, and it filed it.
+    * "Your meeting starts in 23 minutes." closes on the
+      consequence with a number only a clock would know
+      to the minute.
 
 The validate() helper re-checks every one of those facts,
 both before writing and again on the bytes read back.
@@ -78,15 +85,14 @@ DIR_MODE = 0o755
 TEXT_ENCODING = "utf-8"
 
 # --- Content constants ---
-SNOOZE_OPENING = "Fifth snooze:"
-ACCOMPLICE_TURN = "I'm no longer your alarm, I'm your accomplice"
-BLANKET_DETAIL = "The blanket wins, the floor is cold"
-PUNCHLINE_ENDING = "your 9:00 meeting has questions."
+PROMISE_DETAIL = "Last night you promised me 'just one snooze.'"
+RECEIPT_TURN = "I kept the receipt."
+MEETING_DETAIL = "Your meeting starts in 23 minutes."
 
 ENTRY = (
-    "Fifth snooze: I'm no longer your alarm, I'm your accomplice. "
-    "The blanket wins, the floor is cold, "
-    "and your 9:00 meeting has questions."
+    "Last night you promised me 'just one snooze.' "
+    "I kept the receipt. "
+    "Your meeting starts in 23 minutes."
 )
 
 
@@ -102,28 +108,21 @@ def validate(text):
     assert "\n" not in text and "\r" not in text
     assert text.strip() == text and text.strip()
     assert text.encode(TEXT_ENCODING).decode(TEXT_ENCODING) == text
-    # Criteria 1 and 5: stamped at the fifth snooze, in
-    # the clock's own voice, role changed.
-    assert text.startswith(SNOOZE_OPENING)
-    assert ACCOMPLICE_TURN in text
-    # Criteria 3 and 4: blanket, cold floor, the meeting.
-    assert BLANKET_DETAIL in text
-    assert text.endswith(PUNCHLINE_ENDING)
-    assert text.index(ACCOMPLICE_TURN) < text.index(BLANKET_DETAIL)
-    assert text.index(BLANKET_DETAIL) < text.index(PUNCHLINE_ENDING)
-    # Criterion 2: the accomplice turn is stated, not
-    # implied; no motivational filler.
-    assert "accomplice" in text
-    assert "you can do it" not in text.lower()
+    # Criterion 3: both judge-named details present.
+    assert text.startswith(PROMISE_DETAIL)
+    assert MEETING_DETAIL in text
+    # Criteria 2 and 5: receipt turn in the middle,
+    # minute-count consequence last.
+    assert RECEIPT_TURN in text
+    assert text.index(RECEIPT_TURN) < text.index(MEETING_DETAIL)
+    assert text.endswith(MEETING_DETAIL)
+    # Criterion 5: no saturated accomplice frame, no links.
+    assert "accomplice" not in text
     assert "http" not in text and "www." not in text
     # Second-pass hardening (added after the first local
-    # run): the clock must never order the owner up — an
-    # accomplice does not give wake-up commands — and the
-    # 9:00 meeting must stay the only clock time named,
-    # so the consequence stays singular.
-    assert "wake up" not in text.lower()
-    assert "get up" not in text.lower()
-    assert text.count("9:00") == 1
+    # run): the text must land in one glance, so lock the
+    # word count as well as the character count.
+    assert len(text.split()) <= 24, len(text.split())
     return text
 
 
